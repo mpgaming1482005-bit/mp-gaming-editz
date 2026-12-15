@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #06060b;
+    color: #f1f5f9;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #06060b;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #07070d;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #a855f7, #00d4ff, #ff2e4c);
+    border-radius: 9999px;
+  }
+}
+
+.font-display {
+  font-family: "Orbitron", "Rajdhani", system-ui, sans-serif;
+}
+
+.font-heading {
+  font-family: "Rajdhani", "Orbitron", system-ui, sans-serif;
+}
+
+/* Animated Neon Gradient Text */
+.neon-gradient-text {
+  background: linear-gradient(
+    90deg,
+    #c084fc 0%,
+    #00d4ff 35%,
+    #ff2e4c 70%,
+    #c084fc 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: neon-flow 6s linear infinite;
+}
+
+@keyframes neon-flow {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* Subtle Neon Text Glow */
+.text-glow-purple {
+  text-shadow: 0 0 18px rgba(168, 85, 247, 0.55), 0 0 36px rgba(168, 85, 247, 0.25);
+}
+
+.text-glow-blue {
+  text-shadow: 0 0 18px rgba(0, 212, 255, 0.55), 0 0 36px rgba(0, 212, 255, 0.25);
+}
+
+.text-glow-red {
+  text-shadow: 0 0 18px rgba(255, 46, 76, 0.55), 0 0 36px rgba(255, 46, 76, 0.25);
+}
+
+/* Glassmorphism Card */
+.glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(19, 21, 36, 0.78) 0%,
+    rgba(10, 11, 20, 0.88) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 16px 40px -18px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+.glass-card-hover {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 212, 255, 0.38);
+  box-shadow: 0 20px 50px -16px rgba(0, 212, 255, 0.22),
+    0 0 28px -8px rgba(168, 85, 247, 0.35),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Cyber Grid Background */
+.cyber-grid {
+  background-image:
+    linear-gradient(to right, rgba(168, 85, 247, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 212, 255, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Animated Gradient Border Button */
+.btn-neon-primary {
+  position: relative;
+  background: linear-gradient(135deg, #ff2e4c 0%, #a855f7 55%, #00d4ff 100%);
+  background-size: 180% 180%;
+  transition: background-position 0.4s ease, box-shadow 0.35s ease, transform 0.25s ease;
+  box-shadow: 0 0 24px rgba(255, 46, 76, 0.35), 0 0 40px rgba(168, 85, 247, 0.22);
+}
+
+.btn-neon-primary:hover {
+  background-position: 100% 50%;
+  transform: translateY(-2px);
+  box-shadow: 0 0 32px rgba(255, 46, 76, 0.55), 0 0 54px rgba(0, 212, 255, 0.35);
+}
+
+.btn-neon-secondary {
+  position: relative;
+  background: rgba(16, 17, 29, 0.85);
+  border: 1px solid rgba(168, 85, 247, 0.55);
+  transition: all 0.35s ease;
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.18);
+}
+
+.btn-neon-secondary:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 212, 255, 0.85);
+  background: rgba(24, 26, 44, 0.95);
+  box-shadow: 0 0 28px rgba(0, 212, 255, 0.4), 0 0 44px rgba(168, 85, 247, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .neon-gradient-text {
+    animation: none;
+  }
+}
